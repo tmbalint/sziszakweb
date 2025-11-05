@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sneakerness StealCircle Stocklist</title>
+
+  <!-- Choices.js for modern multi-select -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica', Arial, sans-serif;
+      background: #fafafa;
+      min-height: 100vh;
+      padding: 15px;
+      color: #1a1a1a;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      text-align: center;
+      color: #1a1a1a;
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      letter-spacing: -0.5px;
+    }
+
+    /* QR section */
+    .qr-section {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      border: 1px solid #e5e5e5;
+    }
+
+    .qr-section img {
+      width: 80px;
+      height: 80px;
+      margin-right: 15px;
+      border-radius: 8px;
+      border: 1px solid #e5e5e5;
+    }
+
+    .qr-section h3 {
+      color: #1a1a1a;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    /* Info section */
+    .info-section {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      border: 1px solid #e5e5e5;
+      text-align: center;
+    }
+
+    .info-section h2 {
+      color: #1a1a1a;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .info-section p {
+      color: #525252;
+      font-size: 0.95rem;
+      margin: 5px 0;
+      line-height: 1.5;
+    }
+
+    .info-section .instagram {
+      color: #1a1a1a;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    /* Filters */
+    .filters {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      border: 1px solid #e5e5e5;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .filter-group {
+      flex: 1;
+      min-width: 180px;
+      max-width: 250px;
+    }
+
+    .filter-group label {
+      display: block;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 8px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .filters select {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 14px;
+      border: 1.5px solid #d4d4d4;
+      border-radius: 8px;
+      background: white;
+      transition: all 0.2s ease;
+      color: #1a1a1a;
+    }
+
+    .filters select:focus {
+      outline: none;
+      border-color: #1a1a1a;
+    }
+
+    /* Shoe grid */
+    .shoe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    /* Shoe cards */
+    .shoe {
+      background: white;
+      border-radius: 12px;
+      padding: 15px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      border: 1px solid #e5e5e5;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .shoe:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      border-color: #d4d4d4;
+    }
+
+    .img-container {
+      height: 200px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #fafafa;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .img-container img {
+      max-height: 90%;
+      max-width: 90%;
+      object-fit: contain;
+      transition: transform 0.2s ease;
+    }
+
+    .shoe:hover .img-container img {
+      transform: scale(1.03);
+    }
+
+    .shoe h3 {
+      font-size: 15px;
+      color: #1a1a1a;
+      margin-bottom: 10px;
+      min-height: 38px;
+      line-height: 1.3;
+      font-weight: 600;
+    }
+
+    .shoe-details {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .detail-badge {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .size {
+      background: #1a1a1a;
+      color: white;
+    }
+
+    .cond {
+      background: #f5f5f5;
+      color: #525252;
+      border: 1px solid #e5e5e5;
+    }
+
+    .price {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid #f0f0f0;
+    }
+
+    .price:empty::after {
+      content: 'Price on request';
+      font-size: 14px;
+      color: #737373;
+      font-weight: 500;
+    }
+
+    /* Choices.js customization */
+    .choices {
+      min-width: 100%;
+    }
+
+    .choices__inner {
+      border: 1.5px solid #d4d4d4;
+      border-radius: 8px;
+      padding: 8px;
+      background: white;
+      transition: all 0.2s ease;
+      min-height: 42px;
+    }
+
+    .choices__inner:focus-within {
+      border-color: #1a1a1a;
+    }
+
+    .choices__list--multiple .choices__item {
+      background: #1a1a1a;
+      border: none;
+      border-radius: 5px;
+      font-size: 12px;
+      padding: 4px 8px;
+    }
+
+    .choices__button {
+      border-left-color: rgba(255,255,255,0.3);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      body {
+        padding: 10px;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+      }
+
+      .qr-section {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px;
+      }
+
+      .qr-section img {
+        margin-right: 0;
+        margin-bottom: 10px;
+      }
+
+      .qr-section h3 {
+        font-size: 0.9rem;
+      }
+
+      .filters {
+        padding: 15px;
+      }
+
+      .filter-group {
+        min-width: 100%;
+        max-width: 100%;
+      }
+
+      .shoe-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 12px;
+      }
+
+      .img-container {
+        height: 160px;
+      }
+
+      .shoe h3 {
+        font-size: 14px;
+        min-height: 36px;
+      }
+
+      .price {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Sneakerness StealCircle Stocklist</h1>
+
+    <!-- QR CODE -->
+    <div class="qr-section">
+      <img src="{{ url_for('qr_stocklist') }}" alt="QR Code">
+      <h3>Scan QR to share with friends</h3>
+    </div>
+
+    <!-- INFO SECTION -->
+    <div class="info-section">
+      <h2>A StealCircle asztala</h2>
+      <p>📍 Location: Zone B (exact booth TBA)</p>
+      <p class="instagram">📱 @_stealcircle_ on IG for any questions</p>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filters">
+      <div class="filter-group">
+        <label for="sizeFilter">Size</label>
+        <select id="sizeFilter" multiple></select>
+      </div>
+
+      <div class="filter-group">
+        <label for="brandFilter">Brand</label>
+        <select id="brandFilter" multiple></select>
+      </div>
+
+      <div class="filter-group">
+        <label for="conditionFilter">Condition</label>
+        <select id="conditionFilter" multiple>
+          <option value="DS">DS (Deadstock)</option>
+          <option value="VNDS">VNDS / PADS</option>
+          <option value="Used">Used</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- SHOE GRID -->
+    <div class="shoe-grid">
+      {% for shoe in shoes %}
+      <div class="shoe" 
+           data-size="{{ shoe['size'] }}" 
+           data-name="{{ shoe['name'] }}" 
+           data-condition="{{ shoe['condition'] }}">
+        <div class="img-container">
+          <img src="{{ url_for('static', filename='images/' ~ shoe['image']) }}" alt="{{ shoe['name'] }}">
+        </div>
+        <h3>{{ shoe['name'] }}</h3>
+        <div class="shoe-details">
+          <span class="detail-badge size">{{ shoe['size'] }}</span>
+          <span class="detail-badge cond">{{ shoe['condition'] }}</span>
+        </div>
+        <p class="price">
+          {% if shoe['price'].strip() %}
+          {{ shoe['price'] }}
+          {% else %}
+          
+          {% endif %}
+        </p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+<!-- FILTER SCRIPT -->
+<script>
+  // Extract unique sizes and brands from the shoes data
+  const shoes = document.querySelectorAll('.shoe');
+  const sizesSet = new Set();
+  const brandsSet = new Set();
+
+  shoes.forEach(shoe => {
+    const size = shoe.getAttribute('data-size');
+    const name = shoe.getAttribute('data-name');
+    
+    // Add size
+    sizesSet.add(size);
+    
+    // Extract brands from shoe names
+    const nameLower = name.toLowerCase();
+    
+    // Check for specific brands
+    if (nameLower.includes('jordan 1')) brandsSet.add('Jordan 1');
+    else if (nameLower.includes('jordan 4')) brandsSet.add('Jordan 4');
+    else if (nameLower.includes('jordan')) brandsSet.add('Jordan');
+    
+    if (nameLower.includes('nike sb dunk')) brandsSet.add('Nike SB Dunk');
+    else if (nameLower.includes('dunk')) brandsSet.add('Nike Dunk');
+    else if (nameLower.includes('nike')) brandsSet.add('Nike');
+    
+    if (nameLower.includes('off-white') || nameLower.includes('off white')) brandsSet.add('Off-White');
+    if (nameLower.includes('travis')) brandsSet.add('Travis Scott');
+    if (nameLower.includes('yeezy')) brandsSet.add('Yeezy');
+    if (nameLower.includes('balenciaga')) brandsSet.add('Balenciaga');
+    if (nameLower.includes('dior')) brandsSet.add('Dior');
+    if (nameLower.includes('louis vuitton')) brandsSet.add('Louis Vuitton');
+    if (nameLower.includes('amiri')) brandsSet.add('Amiri');
+    if (nameLower.includes('lanvin')) brandsSet.add('Lanvin');
+  });
+
+  // Convert sets to sorted arrays
+  const sizesArray = Array.from(sizesSet).sort((a, b) => {
+    // Custom sort for shoe sizes
+    const getNumeric = (s) => {
+      const match = s.match(/[\d.]+/);
+      return match ? parseFloat(match[0]) : 999;
+    };
+    return getNumeric(a) - getNumeric(b);
+  });
+
+  const brandsArray = Array.from(brandsSet).sort();
+
+  // Populate size filter
+  const sizeFilterEl = document.getElementById('sizeFilter');
+  sizesArray.forEach(size => {
+    const option = document.createElement('option');
+    option.value = size;
+    option.textContent = size;
+    sizeFilterEl.appendChild(option);
+  });
+
+  // Populate brand filter
+  const brandFilterEl = document.getElementById('brandFilter');
+  brandsArray.forEach(brand => {
+    const option = document.createElement('option');
+    option.value = brand;
+    option.textContent = brand;
+    brandFilterEl.appendChild(option);
+  });
+
+  // Initialize Choices.js for all dropdowns
+  const sizeSelect = new Choices('#sizeFilter', {
+    removeItemButton: true,
+    placeholderValue: 'Select size(s)',
+    searchEnabled: true,
+    shouldSort: false
+  });
+
+  const brandSelect = new Choices('#brandFilter', {
+    removeItemButton: true,
+    placeholderValue: 'Select brand(s)',
+    searchEnabled: true,
+    shouldSort: false
+  });
+
+  const conditionSelect = new Choices('#conditionFilter', {
+    removeItemButton: true,
+    placeholderValue: 'Select condition(s)',
+    searchEnabled: false,
+    shouldSort: false
+  });
+
+  // Filtering logic
+  function filterShoes() {
+    const selectedSizes = sizeSelect.getValue(true);
+    const selectedBrands = brandSelect.getValue(true);
+    const selectedConditions = conditionSelect.getValue(true);
+
+    shoes.forEach(s => {
+      const sSize = s.getAttribute('data-size');
+      const sName = s.getAttribute('data-name');
+      const sNameLower = sName.toLowerCase();
+      const sCond = s.getAttribute('data-condition').toLowerCase();
+
+      // Size match - exact match
+      const sizeMatch = (selectedSizes.length === 0 || selectedSizes.includes(sSize));
+      
+      // Brand match - check if shoe name contains the brand
+      const brandMatch = (selectedBrands.length === 0 || selectedBrands.some(brand => {
+        const brandLower = brand.toLowerCase();
+        
+        // Special handling for specific brands
+        if (brand === 'Jordan 1') return sNameLower.includes('jordan 1');
+        if (brand === 'Jordan 4') return sNameLower.includes('jordan 4');
+        if (brand === 'Jordan') return sNameLower.includes('jordan');
+        if (brand === 'Nike SB Dunk') return sNameLower.includes('nike sb dunk') || sNameLower.includes('sb dunk');
+        if (brand === 'Nike Dunk') return sNameLower.includes('dunk') && !sNameLower.includes('sb');
+        if (brand === 'Nike') return sNameLower.includes('nike');
+        if (brand === 'Off-White') return sNameLower.includes('off-white') || sNameLower.includes('off white');
+        if (brand === 'Travis Scott') return sNameLower.includes('travis');
+        
+        // Default: check if brand name is in shoe name
+        return sNameLower.includes(brandLower);
+      }));
+      
+      // Condition match
+      const conditionMatch = (selectedConditions.length === 0 || selectedConditions.some(c => {
+        if (c === "DS") {
+          return sCond.startsWith("ds");
+        }
+        if (c === "VNDS") {
+          return sCond.startsWith("vnds") || sCond.startsWith("pads");
+        }
+        if (c === "Used") {
+          return !sCond.startsWith("ds") && !sCond.startsWith("vnds") && !sCond.startsWith("pads");
+        }
+        return false;
+      }));
+
+      s.style.display = (sizeMatch && brandMatch && conditionMatch) ? 'block' : 'none';
+    });
+  }
+
+  // Refilter on changes
+  document.querySelector('#sizeFilter').addEventListener('change', filterShoes);
+  document.querySelector('#brandFilter').addEventListener('change', filterShoes);
+  document.querySelector('#conditionFilter').addEventListener('change', filterShoes);
+</script>
+</body>
+</html>
